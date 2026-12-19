@@ -915,7 +915,7 @@ export function QuizPlayPanels({
           resetKey={hostControlResetKey}
           defaultOpen={playControlsActive}
           className={cn(playControlsActive && ACTIVE_PANEL_CARD_CLASS)}
-          title="Auto Spotify"
+          title="Live Spotify"
           description={
             isFinished
               ? "Playback controls are off after the quiz ended."
@@ -1232,7 +1232,7 @@ export function QuizPlayPanels({
                       ? "Round results are on the board. The next song in Spotify will open a new round."
                       : isLastfmLive
                         ? "Live mode is on — this page updates when Spotify scrobbles the next song to Last.fm."
-                        : "Auto Spotify is on — this page updates when the host starts playing a song."
+                        : "Live Spotify is on — this page updates when the host starts playing a song."
                   : currentRoundNumber > 0
                     ? `Round ${currentRoundNumber} is done. Hang tight — the host will start the next round.`
                     : "The quiz is live. This page updates automatically when the host starts a round."}

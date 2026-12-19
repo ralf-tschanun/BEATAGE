@@ -495,7 +495,7 @@ export async function getCurrentlyPlayingForUser(): Promise<SpotifyNowPlayingRes
     return {
       ok: false,
       code: "not_connected",
-      message: "Connect Spotify once to use Auto Spotify mode.",
+      message: "Connect Spotify once to use Live Spotify mode.",
     };
   }
 

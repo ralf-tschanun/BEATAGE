@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { BRAND_NAME } from "@/lib/brand";
+import { livePlaybackUsesLastfm } from "@/lib/live-playback";
 
 export const metadata: Metadata = {
   title: "Help",
@@ -37,7 +38,7 @@ export default function HelpPage() {
       <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
         <h1 className="text-3xl font-semibold tracking-tight">Help</h1>
         <p className="mt-3 text-muted-foreground">
-          How {BRAND_NAME} works — host setup, Last.fm, and the live quiz flow.
+          {`How ${BRAND_NAME} works — host setup, ${livePlaybackUsesLastfm() ? "Last.fm" : "Spotify"}, and the live quiz flow.`}
         </p>
 
         <div className="mt-10 space-y-0">
@@ -77,49 +78,66 @@ export default function HelpPage() {
             </p>
           </HelpSection>
 
-          <HelpSection title="One-time: Connect Spotify → Last.fm">
-            <p>
-              Live mode follows what you play on Spotify through Last.fm — no Spotify
-              Developer allowlist required. Set this up once for the Spotify account
-              you&apos;ll use to play music:
-            </p>
-            <ol className="list-decimal space-y-2 pl-5">
-              <li>
-                Create a free{" "}
-                <a
-                  href="https://www.last.fm/join"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground underline-offset-2 hover:underline"
-                >
-                  Last.fm
-                </a>{" "}
-                account if you don&apos;t have one.
-              </li>
-              <li>
-                On the <strong className="font-medium text-foreground">Last.fm website</strong>,
-                scroll <strong className="font-medium text-foreground">all the way to the bottom of the page</strong>{" "}
-                and select <strong className="font-medium text-foreground">ACCOUNT → Settings → Applications</strong>.
-                Under <strong className="font-medium text-foreground">Spotify Scrobbling</strong>, click{" "}
-                <strong className="font-medium text-foreground">Connect</strong>, then sign in to Spotify and
-                authorize the connection.
-              </li>
-              <li>
-                In {BRAND_NAME}, enter your{" "}
-                <strong className="font-medium text-foreground">Last.fm username</strong> when creating a Live
-                Quiz (you can also add or change it later in the Host Panel).
-              </li>
-            </ol>
-            <p className="rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-foreground">
-              <strong className="font-semibold">Tip:</strong> The ACCOUNT link is easy to miss — it&apos;s located
-              at the very bottom of the Last.fm page.
-            </p>
-            <p>
-              Scrobbles may lag by a few seconds. If nothing appears, make sure Spotify is
-              playing and <strong className="font-medium text-foreground">Spotify Scrobbling</strong> is still
-              connected in your Last.fm settings.
-            </p>
-          </HelpSection>
+          {livePlaybackUsesLastfm() ? (
+            <HelpSection title="One-time: Connect Spotify → Last.fm">
+              <p>
+                Live mode follows what you play on Spotify through Last.fm — no Spotify
+                Developer allowlist required. Set this up once for the Spotify account
+                you&apos;ll use to play music:
+              </p>
+              <ol className="list-decimal space-y-2 pl-5">
+                <li>
+                  Create a free{" "}
+                  <a
+                    href="https://www.last.fm/join"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground underline-offset-2 hover:underline"
+                  >
+                    Last.fm
+                  </a>{" "}
+                  account if you don&apos;t have one.
+                </li>
+                <li>
+                  On the <strong className="font-medium text-foreground">Last.fm website</strong>,
+                  scroll <strong className="font-medium text-foreground">all the way to the bottom of the page</strong>{" "}
+                  and select <strong className="font-medium text-foreground">ACCOUNT → Settings → Applications</strong>.
+                  Under <strong className="font-medium text-foreground">Spotify Scrobbling</strong>, click{" "}
+                  <strong className="font-medium text-foreground">Connect</strong>, then sign in to Spotify and
+                  authorize the connection.
+                </li>
+                <li>
+                  In {BRAND_NAME}, enter your{" "}
+                  <strong className="font-medium text-foreground">Last.fm username</strong> when creating a Live
+                  Quiz (you can also add or change it later in the Host Panel).
+                </li>
+              </ol>
+              <p className="rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-foreground">
+                <strong className="font-semibold">Tip:</strong> The ACCOUNT link is easy to miss — it&apos;s located
+                at the very bottom of the Last.fm page.
+              </p>
+              <p>
+                Scrobbles may lag by a few seconds. If nothing appears, make sure Spotify is
+                playing and <strong className="font-medium text-foreground">Spotify Scrobbling</strong> is still
+                connected in your Last.fm settings.
+              </p>
+            </HelpSection>
+          ) : (
+            <HelpSection title="One-time: Connect Spotify">
+              <p>
+                Live mode follows what you play in the Spotify app. On the host page,
+                connect the Spotify account that will play the music.
+              </p>
+              <p className="rounded-xl border border-border/60 bg-muted/30 px-4 py-3 text-foreground">
+                That account has to be on the {BRAND_NAME} Spotify app allowlist
+                (up to 5 accounts while the app is in Development Mode).
+              </p>
+              <p>
+                If nothing appears, make sure Spotify is playing on the connected
+                account and the host page stays open.
+              </p>
+            </HelpSection>
+          )}
 
           <HelpSection title="Live quiz flow">
             <ol className="list-decimal space-y-2 pl-5">
@@ -127,12 +145,19 @@ export default function HelpPage() {
                 <Link href="/create" className="text-foreground underline-offset-2 hover:underline">
                   Create a quiz
                 </Link>{" "}
-                and choose <strong className="font-medium text-foreground">Live Spotify (Last.fm)</strong>.
+                and choose{" "}
+                <strong className="font-medium text-foreground">
+                  {livePlaybackUsesLastfm()
+                    ? "Live Spotify (Last.fm)"
+                    : "Live Spotify"}
+                </strong>
+                .
               </li>
               <li>Share the invite code or QR with guests.</li>
               <li>
-                On the host page, confirm your Last.fm username and keep live mode
-                running (Pause if you need a break).
+                {livePlaybackUsesLastfm()
+                  ? "On the host page, confirm your Last.fm username and keep live mode running (Pause if you need a break)."
+                  : "On the host page, connect Spotify and keep live mode running (Pause if you need a break)."}
               </li>
               <li>
                 Play any playlist or song in Spotify on the linked account. On the
@@ -158,7 +183,7 @@ export default function HelpPage() {
                 Join
               </Link>
               , enter the code and a display name, then guess the year each round.
-              No Spotify or Last.fm needed for guests.
+              No Spotify{livePlaybackUsesLastfm() ? " or Last.fm" : ""} needed for guests.
             </p>
           </HelpSection>
 

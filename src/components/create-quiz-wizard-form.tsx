@@ -99,6 +99,10 @@ import {
   isLastfmUserNotFoundMessage,
   lastfmUsernamesMatch,
 } from "@/lib/lastfm-messages";
+import {
+  defaultLivePlayMode,
+  livePlaybackUsesLastfm,
+} from "@/lib/live-playback";
 import { useWizardInputFocus } from "@/lib/wizard-input-focus";
 import { cn } from "@/lib/utils";
 
@@ -505,6 +509,11 @@ export function CreateQuizWizardForm({
       return;
     }
     setStepError(null);
+    if (!livePlaybackUsesLastfm()) {
+      const next = applyQuickLiveDefaults(preferredLastfmUsername());
+      void requestCreate(next);
+      return;
+    }
     const lastfm =
       current.lastfmUsername.trim().replace(/^@/, "") ||
       preferredLastfmUsername();
@@ -590,7 +599,9 @@ export function CreateQuizWizardForm({
         focusById("lastfmUsername", top);
         return;
       }
-      focusById("song-0-search", top);
+      if (wizardRef.current.playMode === "curate") {
+        focusById("song-0-search", top);
+      }
       return;
     }
     focusById("quiz-scoring", top);
@@ -833,16 +844,18 @@ export function CreateQuizWizardForm({
                       <div className="grid gap-3 sm:grid-cols-2">
                         <button
                           type="button"
-                          onClick={() => patchWizard({ playMode: "auto_lastfm" })}
+                          onClick={() => patchWizard({ playMode: defaultLivePlayMode() })}
                           className={cn(
                             "rounded-xl border px-4 py-3 text-left transition",
-                            wizard.playMode === "auto_lastfm"
+                            wizard.playMode === defaultLivePlayMode()
                               ? "border-primary bg-primary/5 ring-1 ring-primary/40"
                               : "border-border/60 hover:border-border",
                           )}
                         >
                           <p className="text-sm font-semibold text-foreground">
-                            Live Spotify (Last.fm)
+                            {livePlaybackUsesLastfm()
+                              ? "Live Spotify (Last.fm)"
+                              : "Live Spotify"}
                           </p>
                           <p className="mt-1 text-xs leading-snug text-muted-foreground">
                             Play any song or playlist on Spotify — {BRAND_NAME}{" "}
@@ -869,7 +882,7 @@ export function CreateQuizWizardForm({
                         </button>
                       </div>
 
-                      {wizard.playMode === "auto_lastfm" ? (
+                      {livePlaybackUsesLastfm() && wizard.playMode === "auto_lastfm" ? (
                         <div className="space-y-3 rounded-xl border border-border/60 bg-muted/20 px-4 py-3">
                           <div className="flex items-center gap-1.5">
                             <p className="text-sm text-muted-foreground">
@@ -909,6 +922,11 @@ export function CreateQuizWizardForm({
                             />
                           ) : null}
                         </div>
+                      ) : wizard.playMode === "auto_spotify" ? (
+                        <p className="text-sm text-muted-foreground">
+                          On the host page, connect the Spotify account that will play
+                          the music. {BRAND_NAME} reads what that account is playing.
+                        </p>
                       ) : null}
 
                       {wizard.playMode === "curate" ? (

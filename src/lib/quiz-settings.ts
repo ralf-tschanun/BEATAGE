@@ -409,7 +409,7 @@ export function answerYearModeLabel(mode: AnswerYearMode | string): string {
 }
 
 export function quizSourceLabel(source: QuizSource | string): string {
-  if (source === "spotify_live") return "Spotify live";
+  if (source === "spotify_live") return "Live Spotify";
   if (source === "lastfm_live") return "Live Spotify (Last.fm)";
   if (source === "shazam") return "Shazam";
   return "Curated list";

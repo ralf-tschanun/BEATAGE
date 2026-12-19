@@ -719,7 +719,7 @@ export function AutoSpotifyHostControls({
       if (trackId) {
         deferredTrackIdRef.current = trackId;
       }
-      setStatus("Paused — press Resume to continue Auto Spotify");
+      setStatus("Paused — press Resume to continue Live Spotify");
       router.refresh();
     } finally {
       setBusy(false);
@@ -786,7 +786,7 @@ export function AutoSpotifyHostControls({
         }
       >
         {embedded ? null : (
-          <h2 className="text-lg font-semibold">Auto Spotify</h2>
+          <h2 className="text-lg font-semibold">Live Spotify</h2>
         )}
         <p className="text-sm text-muted-foreground">
           Connect the same Spotify Premium account that is playing music on this
@@ -813,7 +813,7 @@ export function AutoSpotifyHostControls({
     >
       <div>
         {embedded ? null : (
-          <h2 className="text-lg font-semibold">Auto Spotify</h2>
+          <h2 className="text-lg font-semibold">Live Spotify</h2>
         )}
         <p className="text-sm text-muted-foreground">{status}</p>
         {!localQuizStarted ? (

@@ -1,4 +1,5 @@
 import { BRAND_NAME } from "@/lib/brand";
+import { defaultLivePlayMode } from "@/lib/live-playback";
 import type {
   AnswerYearMode,
   ChartCountryCode,
@@ -86,7 +87,7 @@ export function defaultQuizWizardState(hostName = ""): CreateQuizWizardState {
     hostName: hostName.trim(),
     title: "",
     description: "",
-    playMode: "auto_lastfm",
+    playMode: defaultLivePlayMode(),
     lastfmUsername: "",
     draftSongs: [{ title: "", artist: "", previewUrl: "", releaseYear: null }],
     chartCountries: [...DEFAULT_QUIZ_SETTINGS.chartCountries],
@@ -123,7 +124,7 @@ export function quickLiveQuizWizardState(opts: {
     title: opts.title?.trim() ?? "",
     description: opts.description?.trim() ?? "",
     hostName: host,
-    playMode: "auto_lastfm",
+    playMode: defaultLivePlayMode(),
     lastfmUsername: opts.lastfmUsername.trim().replace(/^@/, ""),
     step: 0,
   };
@@ -209,7 +210,7 @@ export function validateQuizWizardStep(state: CreateQuizWizardState, step: numbe
 
 function playModeLabel(mode: QuizPlayMode): string {
   if (mode === "auto_lastfm") return "Live Spotify (Last.fm)";
-  if (mode === "auto_spotify") return "Auto Spotify Connect";
+  if (mode === "auto_spotify") return "Live Spotify";
   return "Curated playlist";
 }
 
@@ -318,11 +319,11 @@ export function loadQuizWizardState(hostName: string): CreateQuizWizardState | n
       ...base,
       ...parsed,
       playMode:
-        parsed.playMode === "auto_lastfm" ||
-        parsed.playMode === "auto_spotify" ||
         parsed.playMode === "curate"
-          ? parsed.playMode
-          : base.playMode,
+          ? "curate"
+          : parsed.playMode === "auto_lastfm" || parsed.playMode === "auto_spotify"
+            ? defaultLivePlayMode()
+            : base.playMode,
       lastfmUsername:
         typeof parsed.lastfmUsername === "string"
           ? parsed.lastfmUsername

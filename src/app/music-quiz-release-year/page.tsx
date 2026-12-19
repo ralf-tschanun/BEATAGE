@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { buttonVariants } from "@/components/ui/button";
 import { BRAND_NAME } from "@/lib/brand";
+import { livePlaybackUsesLastfm } from "@/lib/live-playback";
 import { CANONICAL_SITE_URL } from "@/lib/site-url";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +54,9 @@ const FAQ_ITEMS: Array<{ question: string; answer: string }> = [
   },
   {
     question: "How do I start a quiz night?",
-    answer: `Open ${BRAND_NAME}, create a quiz, share the code or QR with friends, then play tracks while everyone guesses. You can use curated song lists or live listening modes with Spotify / Last.fm.`,
+    answer: livePlaybackUsesLastfm()
+      ? `Open ${BRAND_NAME}, create a quiz, share the code or QR with friends, then play tracks while everyone guesses. You can use curated song lists or live listening modes with Spotify / Last.fm.`
+      : `Open ${BRAND_NAME}, create a quiz, share the code or QR with friends, then play tracks while everyone guesses. You can use a curated song list or follow the host's Spotify playback.`,
   },
   {
     question: "Is it free to try?",
@@ -174,8 +177,9 @@ export default function MusicQuizReleaseYearPage() {
                 no app install.
               </li>
               <li>
-                Optional: Last.fm scrobbling if you run live rounds from the host’s
-                listening history.
+                {livePlaybackUsesLastfm()
+                  ? "Optional: Last.fm scrobbling if you run live rounds from the host’s listening history."
+                  : "For live rounds, connect the Spotify account that plays the music on the host page."}
               </li>
             </ul>
           </Section>
